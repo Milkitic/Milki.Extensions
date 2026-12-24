@@ -4,19 +4,14 @@ namespace KeyHookConsoleTest
 {
     internal class Program
     {
-        private static IKeyboardHook? _keyboardHook;
-        private static IMouseHook? _mouseHook;
-
         static void Main(string[] args)
         {
-            _mouseHook = MouseHookFactory.CreateRawInput();
-            _keyboardHook = KeyboardHookFactory.CreateRawInput();
-            _mouseHook.MousePressed += MouseHook_MousePressed;
-            _keyboardHook.KeyPressed += _keyboardHook_KeyPressed;
+            using var hook = KeyboardHookFactory.CreateRawInput();
+            hook.KeyPressed += OnKeyPressed;
             Console.ReadLine();
         }
 
-        private static void _keyboardHook_KeyPressed(HookModifierKeys hookModifierKeys, HookKeys hookKey, KeyAction type)
+        private static void OnKeyPressed(HookModifierKeys hookModifierKeys, HookKeys hookKey, KeyAction type)
         {
             if (hookModifierKeys == HookModifierKeys.None)
             {
@@ -26,11 +21,6 @@ namespace KeyHookConsoleTest
             {
                 Console.WriteLine(hookKey + " (" + hookModifierKeys + ")" + " -> " + type);
             }
-        }
-
-        private static void MouseHook_MousePressed(HookModifierKeys hookModifierKeys, HookKeys hookKey, KeyAction type)
-        {
-            Console.WriteLine(hookKey + " -> " + type);
         }
     }
 }
